@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Name: Garvin Stewart
+  Date: 12/20/2026
+  Assignment: CSD 430 Module 10 - Creating Custom Tags (code segments)
+  Purpose: Tag library descriptor that maps the greeting and highlight tags to their handler classes.
+-->
+<taglib version="2.1" xmlns="http://java.sun.com/xml/ns/javaee"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-jsptaglibrary_2_1.xsd">
+
+    <tlib-version>1.0</tlib-version>
+    <short-name>paper</short-name>
+    <uri>/paperTags</uri>
+
+    <!-- Empty tag with one required attribute -->
+    <tag>
+        <name>greeting</name>
+        <tag-class>myTags.GreetingTag</tag-class>
+        <body-content>empty</body-content>
+        <attribute>
+            <name>name</name>
+            <required>true</required>
+            <rtexprvalue>true</rtexprvalue>
+        </attribute>
+    </tag>
+
+    <!-- Tag with a body; scriptless means EL and other tags are allowed, scriptlets are not -->
+    <tag>
+        <name>highlight</name>
+        <tag-class>myTags.HighlightTag</tag-class>
+        <body-content>scriptless</body-content>
+        <attribute>
+            <name>color</name>
+            <required>false</required>
+            <rtexprvalue>false</rtexprvalue>
+        </attribute>
+    </tag>
+
+</taglib>
